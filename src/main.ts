@@ -6,7 +6,6 @@ import { OpenCodeGoApiKeyAuthenticationProvider } from './auth/authproviders.js'
 import { OpenCodeGoChatModelProvider } from './chatprovider/chatprovider.js'
 import { RunInSandbox } from './lmtools/runinsandbox.js'
 import { FetchWebPageTool, FetchWebPageToolAutoApprove } from './lmtools/fetchwebpage.js'
-import { Lean4Extension } from './lean4.js'
 import { MathRenderer } from './mathjax/mathrenderer.js'
 
 
@@ -14,7 +13,6 @@ export function activate(context: vscode.ExtensionContext) {
     const outputChannel = vscode.window.createOutputChannel('vscode-able', { log: true })
     const ableTaskProvider = new MochaJsonTaskProvider({ outputChannel })
     const taskWatcher = new TaskWatcher()
-    const lean4Extension = new Lean4Extension({ outputChannel })
     const mathRenderer = new MathRenderer({ outputChannel })
 
     const openCodeGoAuthProvider = new OpenCodeGoApiKeyAuthenticationProvider({ outputChannel }, context.secrets)
@@ -29,7 +27,6 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(
         ableTaskProvider,
         taskWatcher,
-        lean4Extension,
         mathRenderer,
         outputChannel,
         runInSandbox,
