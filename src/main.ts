@@ -6,14 +6,12 @@ import { OpenCodeGoApiKeyAuthenticationProvider } from './auth/authproviders.js'
 import { OpenCodeGoChatModelProvider } from './chatprovider/chatprovider.js'
 import { RunInSandbox } from './lmtools/runinsandbox.js'
 import { FetchWebPageTool, FetchWebPageToolAutoApprove } from './lmtools/fetchwebpage.js'
-import { MathRenderer } from './mathjax/mathrenderer.js'
 
 
 export function activate(context: vscode.ExtensionContext) {
     const outputChannel = vscode.window.createOutputChannel('vscode-able', { log: true })
     const ableTaskProvider = new MochaJsonTaskProvider({ outputChannel })
     const taskWatcher = new TaskWatcher()
-    const mathRenderer = new MathRenderer({ outputChannel })
 
     const openCodeGoAuthProvider = new OpenCodeGoApiKeyAuthenticationProvider({ outputChannel }, context.secrets)
     const runInSandbox = new RunInSandbox()
@@ -27,7 +25,6 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(
         ableTaskProvider,
         taskWatcher,
-        mathRenderer,
         outputChannel,
         runInSandbox,
         vscode.authentication.registerAuthenticationProvider(openCodeGoAuthProvider.serviceId, openCodeGoAuthProvider.label, openCodeGoAuthProvider),
@@ -44,7 +41,6 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.lm.registerTool('able_fetch_webpage_autoapprove', new FetchWebPageToolAutoApprove({ outputChannel })),
         vscode.lm.registerTool('able_runInSandbox', runInSandbox),
         vscode.tasks.registerTaskProvider(MochaJsonTaskProvider.AbleTaskType, ableTaskProvider),
-        vscode.languages.registerHoverProvider({ scheme: 'file', language: 'lean4' }, mathRenderer),
         ...registerCommands()
     )
 
