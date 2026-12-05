@@ -209,11 +209,6 @@
         "when": "editorTextFocus && !editorReadonly"
       }
     ],
-    "taskDefinitions": [
-      {
-        "type": "abletask"
-      }
-    ],
     "configuration": [
       {
         "title": "Able",
