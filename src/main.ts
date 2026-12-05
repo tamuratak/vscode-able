@@ -1,7 +1,5 @@
 import * as vscode from 'vscode'
 import { registerCommands } from './commands.js'
-import { MochaJsonTaskProvider } from './task/task.js'
-import { TaskWatcher } from './task/taskwatcher.js'
 import { OpenCodeGoApiKeyAuthenticationProvider } from './auth/authproviders.js'
 import { OpenCodeGoChatModelProvider } from './chatprovider/chatprovider.js'
 import { RunInSandbox } from './lmtools/runinsandbox.js'
@@ -10,9 +8,6 @@ import { FetchWebPageTool, FetchWebPageToolAutoApprove } from './lmtools/fetchwe
 
 export function activate(context: vscode.ExtensionContext) {
     const outputChannel = vscode.window.createOutputChannel('vscode-able', { log: true })
-    const ableTaskProvider = new MochaJsonTaskProvider({ outputChannel })
-    const taskWatcher = new TaskWatcher()
-
     const openCodeGoAuthProvider = new OpenCodeGoApiKeyAuthenticationProvider({ outputChannel }, context.secrets)
     const runInSandbox = new RunInSandbox()
     const openCodeGoProvider = new OpenCodeGoChatModelProvider()
@@ -23,8 +18,6 @@ export function activate(context: vscode.ExtensionContext) {
         )
     } catch { }
     context.subscriptions.push(
-        ableTaskProvider,
-        taskWatcher,
         outputChannel,
         runInSandbox,
         vscode.authentication.registerAuthenticationProvider(openCodeGoAuthProvider.serviceId, openCodeGoAuthProvider.label, openCodeGoAuthProvider),
@@ -40,7 +33,6 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.lm.registerTool('able_fetch_webpage', new FetchWebPageTool({ outputChannel })),
         vscode.lm.registerTool('able_fetch_webpage_autoapprove', new FetchWebPageToolAutoApprove({ outputChannel })),
         vscode.lm.registerTool('able_runInSandbox', runInSandbox),
-        vscode.tasks.registerTaskProvider(MochaJsonTaskProvider.AbleTaskType, ableTaskProvider),
         ...registerCommands()
     )
 

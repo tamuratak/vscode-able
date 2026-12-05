@@ -218,33 +218,6 @@
       {
         "title": "Able",
         "properties": {
-          "able.taskWatcher": {
-            "type": "array",
-            "description": "The list of tasks to watch.",
-            "default": [],
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "The name of the task to watch."
-                },
-                "globPattern": {
-                  "type": "array",
-                  "description": "The array of the glob pattern.",
-                  "default": [],
-                  "items": {
-                    "type": "string",
-                    "description": "The glob pattern of relative path to match files."
-                  }
-                }
-              },
-              "required": [
-                "name",
-                "globPattern"
-              ]
-            }
-          },
           "able.runInSandbox.allowedFileReadDirectories": {
             "type": "array",
             "description": "Array of absolute paths that will be allowed for file-read in sandbox-exec. Each entry must be an absolute path.",
