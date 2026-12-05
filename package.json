@@ -41,49 +41,6 @@
         "label": "OpenCode Go (with Able)"
       }
     ],
-    "chatParticipants": [
-      {
-        "id": "able.chatParticipant",
-        "fullName": "Able Chat",
-        "name": "able",
-        "description": "Chat histories are ignored, and tool calls are disabled in this mode.",
-        "isSticky": true,
-        "commands": [
-          {
-            "name": "fluent",
-            "description": "Make fluent"            
-          },
-          {
-            "name": "fluent_ja",
-            "description": "Make fluent in Japanese"
-          },
-          {
-            "name": "to_en",
-            "description": "Translate to English"
-          },
-          {
-            "name": "to_ja",
-            "description": "Translate to Japanese"
-          },
-          {
-            "name": "fetch",
-            "description": "Fetch Web Page"
-          }
-        ]
-      },
-      {
-        "id": "able.askParticipant",
-        "fullName": "Able Ask",
-        "name": "rem",
-        "description": "Remember chat histories. Tool calls are disabled in this mode.",
-        "isSticky": true
-      }
-    ],
-    "chatSkills": [
-      {
-        "path": "skills/how-to-use-run-in-sandbox/SKILL.md"
-      }
-    ],
     "languageModelChatProviders": [
       {
         "vendor": "opencodego_with_able",
