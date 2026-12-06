@@ -30,7 +30,7 @@ export class CommandResultPrompt extends PromptElement<CommandResultPromptProps>
                     {this.props.signal ?? ''}
                 </Tag>
             </>
-        )
+        ) as PromptPiece
     }
 }
 

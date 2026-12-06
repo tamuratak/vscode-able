@@ -57,7 +57,7 @@ export class Tag extends PromptElement<TagProps> {
 				return
 			}
 
-			return <TextChunk>{`<${name}${attrStr} />`}</TextChunk>
+			return <TextChunk>{`<${name}${attrStr} />`}</TextChunk> as PromptPiece | undefined
 		}
 
 		const KeepWith = useKeepWith()
@@ -69,12 +69,12 @@ export class Tag extends PromptElement<TagProps> {
 				<KeepWith>{`</${name}>`}</KeepWith>
 				<br />
 			</>
-		)
+		) as PromptPiece | undefined
 	}
 }
 
 class TagInner extends PromptElement {
 	render() {
-		return <>{this.props.children}</>
+		return <>{this.props.children}</> as PromptPiece
 	}
 }

@@ -13,7 +13,7 @@ class ToolResultRenderingPrompt extends PromptElement<ToolResultRenderingProps> 
             <ToolMessage toolCallId='dummyid'>
                 <ToolResult data={this.props.data} />
             </ToolMessage>
-        )
+        ) as PromptPiece
     }
 }
 
