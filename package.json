@@ -22,8 +22,6 @@
     }
   },
   "enabledApiProposals": [
-    "chatParticipantAdditions",
-    "chatParticipantPrivate",
     "chatProvider",
     "chatTab",
     "contribLanguageModelToolSets",
@@ -39,49 +37,6 @@
       {
         "id": "opencode_go_api",
         "label": "OpenCode Go (with Able)"
-      }
-    ],
-    "chatParticipants": [
-      {
-        "id": "able.chatParticipant",
-        "fullName": "Able Chat",
-        "name": "able",
-        "description": "Chat histories are ignored, and tool calls are disabled in this mode.",
-        "isSticky": true,
-        "commands": [
-          {
-            "name": "fluent",
-            "description": "Make fluent"            
-          },
-          {
-            "name": "fluent_ja",
-            "description": "Make fluent in Japanese"
-          },
-          {
-            "name": "to_en",
-            "description": "Translate to English"
-          },
-          {
-            "name": "to_ja",
-            "description": "Translate to Japanese"
-          },
-          {
-            "name": "fetch",
-            "description": "Fetch Web Page"
-          }
-        ]
-      },
-      {
-        "id": "able.askParticipant",
-        "fullName": "Able Ask",
-        "name": "rem",
-        "description": "Remember chat histories. Tool calls are disabled in this mode.",
-        "isSticky": true
-      }
-    ],
-    "chatSkills": [
-      {
-        "path": "skills/how-to-use-run-in-sandbox/SKILL.md"
       }
     ],
     "languageModelChatProviders": [
@@ -254,42 +209,10 @@
         "when": "editorTextFocus && !editorReadonly"
       }
     ],
-    "taskDefinitions": [
-      {
-        "type": "abletask"
-      }
-    ],
     "configuration": [
       {
         "title": "Able",
         "properties": {
-          "able.taskWatcher": {
-            "type": "array",
-            "description": "The list of tasks to watch.",
-            "default": [],
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "The name of the task to watch."
-                },
-                "globPattern": {
-                  "type": "array",
-                  "description": "The array of the glob pattern.",
-                  "default": [],
-                  "items": {
-                    "type": "string",
-                    "description": "The glob pattern of relative path to match files."
-                  }
-                }
-              },
-              "required": [
-                "name",
-                "globPattern"
-              ]
-            }
-          },
           "able.runInSandbox.allowedFileReadDirectories": {
             "type": "array",
             "description": "Array of absolute paths that will be allowed for file-read in sandbox-exec. Each entry must be an absolute path.",
@@ -324,10 +247,8 @@
     "@microsoft/tiktokenizer": "1.0.10",
     "@vscode/prompt-tsx": "0.4.0-alpha.8",
     "@vscode/tree-sitter-wasm": "0.3.1",
-    "mathjax-full": "3.2.2",
     "playwright": "1.60.0",
-    "vscode-uri": "3.1.0",
-    "workerpool": "10.0.2"
+    "vscode-uri": "3.1.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -336,7 +257,7 @@
     "@types/vscode": "1.125.0",
     "@vscode/dts": "0.4.1",
     "@vscode/test-electron": "3.1.0",
-    "@vscode/vsce": "4.0.0",
+    "@vscode/vsce": "4.1.1",
     "eslint": "10.0.0",
     "glob": "13.0.6",
     "mocha": "11.7.6",

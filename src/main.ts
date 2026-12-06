@@ -1,26 +1,13 @@
 import * as vscode from 'vscode'
-import { ChatHandleManager } from './chat/chat.js'
 import { registerCommands } from './commands.js'
-import { MochaJsonTaskProvider } from './task/task.js'
-import { TaskWatcher } from './task/taskwatcher.js'
 import { OpenCodeGoApiKeyAuthenticationProvider } from './auth/authproviders.js'
 import { OpenCodeGoChatModelProvider } from './chatprovider/chatprovider.js'
 import { RunInSandbox } from './lmtools/runinsandbox.js'
 import { FetchWebPageTool, FetchWebPageToolAutoApprove } from './lmtools/fetchwebpage.js'
-import { AskChatHandleManager } from './chat/ask.js'
-import { Lean4Extension } from './lean4.js'
-import { MathRenderer } from './mathjax/mathrenderer.js'
 
 
 export function activate(context: vscode.ExtensionContext) {
     const outputChannel = vscode.window.createOutputChannel('vscode-able', { log: true })
-    const chatHandleManager = new ChatHandleManager({ outputChannel })
-    const askChatHandleManager = new AskChatHandleManager({ outputChannel })
-    const ableTaskProvider = new MochaJsonTaskProvider({ outputChannel })
-    const taskWatcher = new TaskWatcher()
-    const lean4Extension = new Lean4Extension({ outputChannel })
-    const mathRenderer = new MathRenderer({ outputChannel })
-
     const openCodeGoAuthProvider = new OpenCodeGoApiKeyAuthenticationProvider({ outputChannel }, context.secrets)
     const runInSandbox = new RunInSandbox()
     const openCodeGoProvider = new OpenCodeGoChatModelProvider()
@@ -31,10 +18,6 @@ export function activate(context: vscode.ExtensionContext) {
         )
     } catch { }
     context.subscriptions.push(
-        ableTaskProvider,
-        taskWatcher,
-        lean4Extension,
-        mathRenderer,
         outputChannel,
         runInSandbox,
         vscode.authentication.registerAuthenticationProvider(openCodeGoAuthProvider.serviceId, openCodeGoAuthProvider.label, openCodeGoAuthProvider),
@@ -47,13 +30,9 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.commands.registerCommand('able.abortRequest', () => {
             openCodeGoProvider.abortActiveRequests()
         }),
-        vscode.chat.createChatParticipant('able.chatParticipant', chatHandleManager.getHandler()),
-        vscode.chat.createChatParticipant( 'able.askParticipant', askChatHandleManager.getHandler()),
         vscode.lm.registerTool('able_fetch_webpage', new FetchWebPageTool({ outputChannel })),
         vscode.lm.registerTool('able_fetch_webpage_autoapprove', new FetchWebPageToolAutoApprove({ outputChannel })),
         vscode.lm.registerTool('able_runInSandbox', runInSandbox),
-        vscode.tasks.registerTaskProvider(MochaJsonTaskProvider.AbleTaskType, ableTaskProvider),
-        vscode.languages.registerHoverProvider({ scheme: 'file', language: 'lean4' }, mathRenderer),
         ...registerCommands()
     )
 
